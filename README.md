@@ -92,6 +92,23 @@ We provide privacy-compliant analytics and built-in practice insights:
 
 ---
 
+## 🌐 Standalone Website
+
+The site can run without Wix using only Node.js and Express:
+
+```bash
+npm install
+npm run build        # generates public/ static assets and compiles js/*.ts -> public/js/*.js
+npm start            # http://localhost:8080 (override with PORT)
+npm run test:server  # server, API and loader tests
+```
+
+-   `app.js` is the entry point. Pages are rendered server-side by `server/views/` from the build-generated JSON in `public/endpoints/` (copied from `docs/endpoints/` by `npm run build`), and each route (`/books`, `/news`, `/schedule`, `/models`, `/genetic`, ...) is linked from the shared navigation.
+-   Client applications are authored as TypeScript ES modules in `js/` and compiled to `public/js/` by `npm run build`. Pages load `/js/greenhouse.js` as a native ES module (`<script type="module">`), which imports route modules directly without global `window` loaders.
+-   `/_functions/*` provides an in-memory replacement for the Wix Velo backend used by the books, news and scheduler apps. Appointment data is not persisted between restarts.
+
+---
+
 ## 🚀 Getting Started
 
 To contribute to or manage the IT infrastructure, please follow these guidelines:

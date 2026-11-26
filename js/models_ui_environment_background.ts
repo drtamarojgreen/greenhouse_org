@@ -1,3 +1,5 @@
+import { GreenhouseUtils } from './GreenhouseUtils.js';
+
 const GreenhouseModelsUIEnvironmentBackground = {
         state: null,
         util: null,
@@ -383,7 +385,9 @@ const GreenhouseModelsUIEnvironmentBackground = {
 
         async _loadBrainPath() {
             try {
-                const response = await fetch(this._brainSVGUrl);
+                const localBase = GreenhouseUtils?.appState?.baseUrl;
+                const brainSVGUrl = localBase ? `${localBase}images/brain.svg` : this._brainSVGUrl;
+                const response = await fetch(brainSVGUrl);
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }

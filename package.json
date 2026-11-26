@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",
+  "main": "app.js",
   "scripts": {
     "start": "node app.js",
     "build": "node scripts/copy-js-to-public.mjs && tsc",
-    "test": "npm run build && node tests/unit/run_js_unit_tests.js"
+    "test": "npm run build && node tests/unit/run_js_unit_tests.js",
+    "test:server": "npm run build && node --test \"tests/server/*.test.js\""
   },
   "dependencies": {
     "express": "^5.3.0"
